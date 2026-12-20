@@ -18,9 +18,9 @@ const PRESETS = [
   { label: "90 days", days: 89 },
 ] as const;
 
-// The statuses the system uses now
+// The statuses 
 const STATUS_LIST: any[] = STATUSES.filter((s: any) => ["completed", "pending", "cancelled"].includes(s.key));
-// Statuses a staff member sets (pending is nobody's)
+// Statuses a staff member
 const HANDLED_STATUSES: any[] = STATUS_LIST.filter((s: any) => s.key !== "pending");
 
 const STATUS_ICON: any = { completed: CheckCircle2, pending: Clock, cancelled: XCircle };
@@ -86,7 +86,6 @@ export default function DashboardPage() {
   const trendHasData = data.trend?.some((t: any) => t.count > 0);
 
   // "vs yesterday" instead of "vs previous 1 days"
-  // Today -> "vs yesterday", preset -> "vs previous 7 days", custom -> real dates from the API
   const compareLabel =
     days === 0 && from === today
       ? "vs yesterday"
@@ -140,13 +139,13 @@ export default function DashboardPage() {
       </div>
 
       {isError && (
-        <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="mb-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           Could not load the dashboard. Please refresh the page.
         </p>
       )}
 
       {/* Summary tiles */}
-      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-2xl border border-gray-200 bg-white p-5">
           <div className="flex items-center justify-between gap-2">
             <span className={cn("text-sm font-medium text-[#004EA4]")}>Total customers</span>
@@ -197,7 +196,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Charts */}
-      <div className="mb-4 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="mb-3 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <section className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6" aria-labelledby="trend-title">
           <h2 id="trend-title" className="text-base font-semibold text-gray-900">New customers</h2>
           <p className="text-sm text-gray-500">
@@ -311,15 +310,7 @@ export default function DashboardPage() {
         )}
       </section>
 
-      <Modal
-        open={!!viewingStaff}
-        onClose={() => setViewing(null)}
-        size="lg"
-        title={viewingStaff?.name ?? ""}
-        description={viewingStaff ? `${viewingStaff.total} customers handled · ${period}` : undefined}
-      >
-        {viewingStaff && <StaffDetails key={viewingStaff.id} staff={viewingStaff} from={from} to={to} />}
-      </Modal>
+      s
     </div>
   );
 }
@@ -335,14 +326,13 @@ function Change({ value, label, fallback }: { value: number | null; label: strin
   );
 }
 
-// Customers handled by ONE staff member, in the selected dates
+// Customers handled by ONE staff member
 function StaffDetails({ staff, from, to }: { staff: any; from: string; to: string }) {
   const [status, setStatus] = useState<string>("all");
 
   const params: any = { updatedById: staff.id, from, to, page: 1, limit: 50 };
   if (status !== "all") params.status = status;
 
-  // list endpoint (filters), not getOne(id)
   const { data: res, isLoading } = useGetAllCustomers(params);
   const list: any[] = res?.data ?? [];
   const total: number = res?.total ?? 0;

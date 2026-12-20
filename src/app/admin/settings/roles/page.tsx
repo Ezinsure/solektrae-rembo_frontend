@@ -17,7 +17,6 @@ const RolesPage = () => {
   const [formOpen, setFormOpen] = useState(false);
   const [deleting, setDeleting] = useState<any>(null);
 
-  // Developer is a system-wide role, so company admins don't see it
   const roles = allRoles.filter((r: any) => r.baseRole !== "dev");
   const saving = createRole.isPending || updateRole.isPending;
 
@@ -115,5 +114,4 @@ const RolesPage = () => {
     </div>
   );
 };
-
 export default RolesPage;

@@ -3,9 +3,9 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useGetMe } from "@/hooks/useAuth";
-import { Skeleton } from "@/components/ui/skeleton";
 import { canAccess, getDefaultRoute } from "@/config/nav";
 import TopNav from "@/components/layout/top-bar";
+import { AdminShellSkeleton } from "@/components/skeleton/skeleton";
 
 export default function AdminLayout({
   children,
@@ -32,14 +32,14 @@ export default function AdminLayout({
   }, [isLoading, isError, me, allowed, pathname, router]);
 
   if (isLoading || !me || !allowed) {
-    return <Skeleton className="h-screen w-full" />;
+    return <AdminShellSkeleton />;
   }
 
   return (
     <>
-      <div className="flex h-screen flex-col overflow-hidden">
+      <div className="flex h-dvh flex-col overflow-hidden">
         <TopNav />
-        <main className="container mx-auto mb-4 mt-4 min-h-0 w-full max-w-[98%] flex-1 overflow-y-auto rounded-md bg-white p-6 px-12">
+        <main className="scroll-thin container mx-auto mt-4 mb-2 min-h-0 w-full max-w-[98%] flex-1 overflow-y-auto rounded-md bg-white px-12 pt-6 pb-2">
           {children}
         </main>
       </div>

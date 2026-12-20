@@ -27,7 +27,7 @@ const ServiceForm = ({ service, existingKeys = [], saving = false, onCancel, onS
   const [fields, setFields] = useState<any[]>(service?.fields ?? []);
   const [error, setError] = useState<string | null>(null);
 
-  // The key is fixed once created, so existing customers keep matching their service
+  // The key is fixed once created
   const key = service?.key ?? toKey(name);
 
   // Catalog fields grouped for the 3 columns (Family / Personal / Address)

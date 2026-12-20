@@ -257,7 +257,6 @@ export function CustomerForm({
             onSuccess?.();
         }
     };
-    console.log("company slug:", companySlug);
 
     return (
         <main className="md:pb-10">
@@ -419,41 +418,6 @@ export function CustomerForm({
                     {step === 2 && (
                         <FieldSet>
                             <FieldGroup>
-                                {/* {serviceFields.map((f) => (
-                                    <Field key={f.key}>
-                                        <FieldLabel htmlFor={f.key} className="text-sm opacity-80">
-                                            {fieldLabel(f)}
-                                        </FieldLabel>
-
-                                        {f.type === "phone" ? (
-                                            <Controller
-                                                name={f.key}
-                                                control={control}
-                                                render={({ field }) => (
-                                                    <PhoneInput
-                                                        country="rw"
-                                                        value={field.value}
-                                                        onChange={(value) => field.onChange("+" + value)}
-                                                        inputStyle={PHONE_INPUT_STYLE}
-                                                        buttonStyle={PHONE_BUTTON_STYLE}
-                                                    />
-                                                )}
-                                            />
-                                        ) : (
-                                            <Input
-                                                id={f.key}
-                                                type={f.type === "number" ? "number" : "text"}
-                                                {...register(f.key)}
-                                            />
-                                        )}
-
-                                        {errors[f.key] && (
-                                            <p className="text-xs text-red-500 mt-1">
-                                                {String(errors[f.key]?.message)}
-                                            </p>
-                                        )}
-                                    </Field>
-                                ))} */}
                                 {serviceFields.map((f) => {
                                     if (isAddress(f.key)) {
                                         if (f.key !== firstAddressKey) return null;
