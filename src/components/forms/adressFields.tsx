@@ -27,11 +27,6 @@ const PLACEHOLDER: Record<AddressLevel, string> = {
 
 const same = (a?: string, b?: string) => (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
 
-/**
- * District → Sector → Cell → Village, each list depends on the one above.
- * - levels: the address fields the service asks for. Parents above the deepest one are shown too
- * - If the list can't load, plain text boxes are shown so the customer can still finish.
- */
 const AddressFields = ({
     levels,
     required = {},

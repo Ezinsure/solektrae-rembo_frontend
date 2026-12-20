@@ -76,10 +76,10 @@ const CustomersTable = ({
                 <TableHeader className="bg-[#11223320]">
                     <TableRow className="hover:bg-transparent">
                         <TableHead className="font-semibold first:rounded-tl-xl last:rounded-tr-xl">Date</TableHead>
-                        <TableHead className="font-semibold">Names</TableHead>
-                        <TableHead className="font-semibold">Email</TableHead>
+                        <TableHead className="font-semibold w-60">Names</TableHead>
+                        <TableHead className="font-semibold w-60">Email</TableHead>
                         <TableHead className="font-semibold">Phone</TableHead>
-                        <TableHead className="font-semibold">Service</TableHead>
+                        <TableHead className="font-semibold w-60">Service</TableHead>
                         <TableHead className="font-semibold">Status</TableHead>
                         <TableHead className="font-semibold last:rounded-tr-xl">Actions</TableHead>
                     </TableRow>
@@ -109,10 +109,16 @@ const CustomersTable = ({
                         customers.map((data: any) => (
                             <TableRow key={data.id}>
                                 <TableCell>{formatDateTime(data.createdAt)}</TableCell>
-                                <TableCell>{data?.names}</TableCell>
-                                <TableCell>{data?.email}</TableCell>
+                                <TableCell className="capitalize w-60"><span className="block max-w-60 truncate" title={data?.names} >
+                                    {data?.names}
+                                </span></TableCell>
+                                <TableCell className="w-60"><span className="block max-w-60 truncate" title={data?.email}>
+                                    {data?.email}
+                                </span> </TableCell>
                                 <TableCell>{data?.phoneNumber}</TableCell>
-                                <TableCell className="capitalize">{data?.service}</TableCell>
+                                <TableCell className="capitalize w-60"> <span className="block max-w-60 truncate" title={data?.service}>
+                                    {data?.service}
+                                </span></TableCell>
                                 <TableCell>
                                     <StatusBadge status={data?.status} />
                                 </TableCell>

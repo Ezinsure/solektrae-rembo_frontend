@@ -16,7 +16,7 @@ import { useDebouncedValue } from "@/hooks/useDebounceValue";
 import { TableFilters } from "@/components/ui/tableFilter";
 import { DateRange } from "react-day-picker";
 import { useServices } from "@/hooks/useServices";
-import { startOfDay} from "date-fns";
+import { startOfDay } from "date-fns";
 
 const STATUS_OPTIONS = [
   { label: "All", value: "all" },
@@ -69,7 +69,7 @@ const CustomersView = () => {
   const totalItems = customerData?.total ?? 0;
 
   return (
-    <div className=" min-h-[83vh]">
+    <div className=" min-h-screen w-full rounded-md bg-white p-4 md:p-6 scroll-thin">
       <CustomersHeader
         dateRange={dateRange}
         onDateRangeChange={(range) => {
